@@ -30,7 +30,7 @@ Bu sürüm Türkçeye uyarlandı: Türkçe senaryo formülü, kelime kelime Tür
 1. Bu klasörü `~/.claude/skills/cartoon-3d-short/` içine kopyala.
 2. `project/` içeriğini bir klasöre kopyala, `npm install` çalıştır.
 3. `templates/bridge/*` → `src/videos/bridge/`, `templates/captions/*` → `src/captions/`, `templates/scripts/*` → `scripts/`, `templates/audio/*` → `audio/`.
-4. `assets/kenney/*` → `public/bridge/kenney/` (Kenney Nature Kit + Fantasy Town Kit 2.0, CC0, lisanslar klasörde).
+4. `assets/kenney/*` → `public/bridge/kenney/` (Kenney Nature Kit + Fantasy Town Kit 2.0, CC0, lisanslar klasörde). Ek kitler kendi alt klasöründe (her kitin kendi `Textures/colormap.png` dosyası var): `car-kit/` (Car Kit: 50 araç, koni, tekerlek, kaza parçası).
 5. `pip install faster-whisper`.
 
 ## Notes
