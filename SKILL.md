@@ -1,6 +1,6 @@
 ---
 name: cartoon-3d-short
-description: Make a ~55-70 s vertical cartoon story short in the "2D characters in a colourful 3D world" style (flat bean-head cartoon cards with ink outlines, painted 3D town/world with black ink lines, saturated sky, depth-of-field backgrounds, gliding cameras, voice narration, synthesized SFX + march-style music), rendered with three.js inside Remotion. Proven on "The Bridge That Fell for a Song" (2026-10-31). Use when the user asks for another video "like the bridge video", "like the soldiers/bridge short", "in that cartoon 3D style", a history/science story short with cartoon characters in 3D, or says "use the cartoon short skill".
+description: Make a ~55-70 s vertical cartoon story short in the "2D characters in a colourful 3D world" style (flat bean-head cartoon cards with ink outlines, painted 3D town/world with black ink lines, saturated sky, depth-of-field backgrounds, gliding cameras, voice narration, synthesized SFX + march-style music), rendered with three.js inside Remotion. Proven on "The Bridge That Fell for a Song" (2026-10-31). Use when the user asks for another video "like the bridge video", "like the soldiers/bridge short", "in that cartoon 3D style", a history/science story short with cartoon characters in 3D, or says "use the cartoon short skill". Also in Turkish: "çizgi film short", "köprü videosu gibi", "3D dünyada 2D karakterli hikâye videosu", "animasyonlu hikâye short'u yap". Default language is TURKISH (see "Türkçe uyarlama").
 ---
 
 # Cartoon 3D story short (three.js + Remotion)
@@ -16,8 +16,8 @@ The style reference is a channel studied privately (`references/`: STYLE_BIBLE.m
 - Never say the channel's name in a voice-over or description.
 
 User rules that apply:
-- No captions or labels in the video.
-- English only.
+- Language: TURKISH by default (script, voice, captions, title, description). English only if the user asks.
+- Captions: ON by default, word-by-word Turkish captions (templates/captions/Captions.tsx). No other labels in the picture.
 - Voice: one steady tone.
 - Jokes are researched real facts.
 - Standard mix: music +3 dB, SFX -6 dB, voice unchanged.
@@ -29,7 +29,7 @@ User rules that apply:
 ## Pipeline
 1. **Topic and facts.** Pick one surprising true story with a physical cause and effect (it should be visual), plus a simple everyday analogy that explains it.
    - Write the facts with their source at the top of `SCRIPT.md`.
-2. **Script** (~3.7 words/s, 55-70 s). Beat formula from the bridge short:
+2. **Script** (Turkish: ~2.6-2.9 words/s, ~150-190 words for 55-70 s; English was ~3.7 words/s). Beat formula from the bridge short:
    - **Hook:** the absurd fact in one line ("Seventy-four soldiers knocked down an iron bridge just by walking across it.").
    - **Setting:** year, place, pride.
    - **Action:** escalation over three or four beats, each a little bigger.
@@ -39,7 +39,7 @@ User rules that apply:
    - **Consequence:** the rule it created.
    - **Callback twist:** the ending.
    - Never describe on screen what the viewer already sees.
-3. **Voice.** Record or generate `voice.wav`, then make its word timings `words.json` (any speech-to-text with word times).
+3. **Voice.** Record or generate a Turkish `voice.wav` (the user's own recording, or a multilingual TTS voice), then make its word timings `words.json` with `python3 templates/scripts/words_tr.py voice.wav words.json` (faster-whisper, language "tr", records `{"w","s","e"}`).
    - Put them in the project folder, e.g. `~/bridge-short/voice/`.
    - Hand-fix the word timings. Everything is timed to words.json.
 4. **Shot plan** in `story.ts`: copy `templates/bridge/` (the final bridge source, same as `src/videos/bridge/` of your Remotion project) to `src/videos/<name>/`, register a new composition next to `BridgeShort` in `src/Root.tsx`, and rename it.
@@ -78,6 +78,25 @@ User rules that apply:
     - QA: `python scripts/short_qa.py final.mp4 out/<name>/qa shots.json` checks every frame for black, white, frozen and pop frames, plus loudness and sheets.
     - Fix anything it finds, then run a deep Opus audit.
 11. **Deliver.** SendUserFile the final mp4, update memory, write notes.
+
+## Türkçe uyarlama (Turkish adaptation, applies to every new short)
+- **Script formula in Turkish** (same beats, natural spoken Turkish, present tense "anlatı" or "Düşün ki..." second person):
+  - Hook (1st sentence, no setup, 8-13 words): "74 asker, sadece yürüyerek demir bir köprüyü yıktı."
+  - Setting: yıl, yer, gurur. "1831, İngiltere. Kasaba yeni köprüsüyle övünüyor."
+  - Escalation 3-4 beats, short in-character lines ("Bu köprü bin kişiyi taşır!").
+  - Mystery beat: "Peki ama nasıl?" / "Bir dakika..."
+  - Pivot word: **"Bakın,"** or **"Olay şu:"** (= "You see,"), then the everyday analogy ("Salıncakta sallanan bir çocuğu düşün...").
+  - Deadpan double line: **"Neyse ki... / Ne yazık ki..."** (= "Luckily / Unluckily").
+  - Ironic payoff in the last 1-2 short sentences; the video ends on the last word.
+  - Sentences ~9-12 words, everyday words, no translation-sounding phrases. Facts are real and sourced at the top of SCRIPT.md.
+- **Captions** (`templates/captions/Captions.tsx`, put it last inside the composition above the 3D canvas):
+  - 1-3 words at a time, hard swap on each word from words.json, white bold (Anton, latin-ext subset so Ç Ğ İ Ö Ş Ü ç ğ ı ö ş ü render), thin black outline.
+  - Upper-case with Turkish rules: `toLocaleUpperCase("tr-TR")` (i → İ, ı → I). Never plain `toUpperCase()`.
+  - Shorts safe zone: caption centre y ≈ 1180-1300 of 1920, max width 860 px, nothing in the right 140 px below y 1200 or below y 1440.
+- **Text encoding:** every HTML/JSON/TS file is UTF-8; any HTML page gets `<meta charset="utf-8">`. Check one still for Turkish characters before the full render.
+- **Content rules:** no religious symbols, no brand logos, no copyrighted music (score is synthesized). Never show or mention the reference channel.
+- **Deliverables:** final mp4 to `/home/user/bilgi-videolari/<name>-v1.mp4` (new version number for every revision, never overwrite), then Turkish YouTube + Instagram title, description (with a like/follow call to action) and hashtags. Check hashtags contain no look-alike Cyrillic letters.
+- **No darkening fade-in at the start.** The first frame is already the hook shot.
 
 ## Final look values (bridge after 4 verifier rounds; all in `templates/bridge/`)
 Start every new short from `templates/bridge/` (copy to `src/videos/<name>/`): the look lives in these values, the
@@ -145,6 +164,10 @@ lighting 5-6, ink 6, textures 5-6, characters 7, depth 6-7, composition 6-7 (fro
 - Cameras end up inside houses: the sight-line culler in build.ts/world.ts removes anything blocking any camera ray.
 - Ink in the same merged effect pass as DOF gets overwritten. Ink must be its own pass before the blur.
 - Pixel-sized post parameters must scale with resolution: stills are at 0.5, the final at 1.333. R3F clamps dpr to ≥ 1, so `--scale 0.5` stills still render a 1080x1920 buffer.
+- **Ready project here:** `/home/user/cartoon-shorts` (Remotion 4.0.290 + three 0.175 + R3F 9.1.2, bridge template in `src/videos/bridge/`, captions in `src/captions/`, scripts/, audio/). Stills: `REMOTION_TMP=<scratchpad>/remotion-tmp CHROME_PATH=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell node scripts/bridge-stills.mjs out/<name>/x_ 100,400 0.5` (gl defaults to swangle on Linux, ~50 s per still on CPU). faster-whisper "medium" model is cached. Kenney Nature Kit + Fantasy Town Kit 2.0 GLBs (all 26 the world needs, 496 in total, with Textures/colormap.png) are installed in `public/bridge/kenney/`.
+- **Setup from this repo:** `project/` holds the Remotion project files (package.json with pinned versions, tsconfig, src/index.ts, src/Root.tsx) and `assets/kenney/` holds the Kenney CC0 GLBs + `Textures/colormap.png`. New machine: copy `project/*` to a folder, `npm install`, copy `templates/bridge/*` to `src/videos/bridge/`, `templates/captions/*` to `src/captions/`, `templates/scripts/*` to `scripts/`, `templates/audio/*` to `audio/`, `assets/kenney/*` to `public/bridge/kenney/`, then `pip install faster-whisper`.
+- **Linux / cloud container:** set `CHROME_PATH` (e.g. `/opt/pw-browsers/chromium` or Playwright's chromium) for bridge-stills.mjs, use `REMOTION_TMP` inside the scratchpad, and keep an eye on the per-session disk allowance (bundles are ~1.3 GB each).
+- **Assets:** the Kenney CC0 kits (`public/bridge/kenney/*.glb`) are not in this repo: download the Kenney kits (nature, city, etc.) yourself and convert/rename to the names build.ts asks for.
 - **Disk:** every Remotion bundle copies `public/` (~1.3 GB) into `the temp folder\remotion-webpack-bundle-*` and never deletes it. 60+ GB filled the system drive during the bridge passes and a render died with ENOSPC. Always render with `export TEMP='<big drive>/remotion-tmp' TMP='<big drive>/remotion-tmp'` (bridge-stills.mjs sets it itself) and ask the user before deleting old bundle folders in the shared the temp folder (auto mode blocks the sweep). <big drive>/remotion-tmp fills too (~500 folders / 110 GB after the 4 bridge rounds): when a project is finished and nothing is rendering, delete its `remotion-webpack-bundle-*` and `puppeteer_dev_chrome_profile-*` folders there.
 - In JS strings write `"<big drive>/remotion-tmp"`, never `"<big drive>\remotion-tmp"` (`\r` becomes a carriage return).
 - Remotion writes a silent audio track: mux with `-map 0:v:0 -map 1:a:0`.

@@ -25,6 +25,14 @@ Proven on **The Bridge That Fell for a Song**, a 67 s short about the 1831 Broug
 
 Claude then follows `SKILL.md`: topic and facts, then script, then voice, then the shot plan in `story.ts`, then stills, then renders. Agents check your frames against the reports and the frames, and you get the final 2K render and sound mix.
 
+## Türkçe kurulum (hazır set)
+Bu sürüm Türkçeye uyarlandı: Türkçe senaryo formülü, kelime kelime Türkçe altyazı (`templates/captions/`), Türkçe kelime zamanlaması (`templates/scripts/words_tr.py`, faster-whisper).
+1. Bu klasörü `~/.claude/skills/cartoon-3d-short/` içine kopyala.
+2. `project/` içeriğini bir klasöre kopyala, `npm install` çalıştır.
+3. `templates/bridge/*` → `src/videos/bridge/`, `templates/captions/*` → `src/captions/`, `templates/scripts/*` → `scripts/`, `templates/audio/*` → `audio/`.
+4. `assets/kenney/*` → `public/bridge/kenney/` (Kenney Nature Kit + Fantasy Town Kit 2.0, CC0, lisanslar klasörde).
+5. `pip install faster-whisper`.
+
 ## Notes
 - Set `REMOTION_TMP` to a folder on a big drive. Every Remotion bundle copies `public/` (~1.3 GB) into the temp folder.
 - Story, characters and voice should always be your own. Use the references for the look, not the content.
