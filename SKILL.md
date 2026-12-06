@@ -188,3 +188,9 @@ lighting 5-6, ink 6, textures 5-6, characters 7, depth 6-7, composition 6-7 (fro
 - Golden rim light done as an offset outer copy turns every hat into a picture frame: inner rim only, head/torso only.
 - Balcony/railing rails at chest height through characters: put the lens ~2.5 m up so rails cross legs, not torsos.
 - Flat holds read as freezes in QA (frozen span ≥12 f): every hold needs a creeping push-in.
+
+## 4ELEMENT kapanışı (her Short'un sonunda zorunlu)
+Her Short, hazır logo kapanışıyla biter: `outro/4element-kapanis.mp4` (3,8 sn, 1080x1920, 30 fps, sesli). Renkli halka dönerek gelir, ortasında sadece "4" vardır, altında BEĞEN ve ABONE OL butonları çıkar. "4ELEMENT" yazısı kullanılmaz; videonun içine ayrıca sade "4ELEMENT" yazısı koyma.
+Ekleme (0,3 sn fade):
+`ffmpeg -i video.mp4 -i outro/4element-kapanis.mp4 -filter_complex "[0:v][1:v]xfade=transition=fade:duration=0.3:offset=<süre-0.3>[v];[1:a]adelay=<ms>|<ms>[o];[0:a][o]amix=inputs=2:normalize=0[a]" -map "[v]" -map "[a]" ...`
+Kaynaklar (yeniden render için): `outro/outro.html` (canvas 2D, ex2 + likeSub), `outro/render.js` (`PAGE=outro.html DURS=3.8 node render.js fo ""`), `outro/audio_outro.py` (sentez ses, `outro.wav`).
