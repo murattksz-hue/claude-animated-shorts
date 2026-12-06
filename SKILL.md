@@ -93,6 +93,7 @@ User rules that apply:
   - 1-3 words at a time, hard swap on each word from words.json, white bold (Anton, latin-ext subset so Ç Ğ İ Ö Ş Ü ç ğ ı ö ş ü render), thin black outline.
   - Upper-case with Turkish rules: `toLocaleUpperCase("tr-TR")` (i → İ, ı → I). Never plain `toUpperCase()`.
   - Shorts safe zone: caption centre y ≈ 1180-1300 of 1920, max width 860 px, nothing in the right 140 px below y 1200 or below y 1440.
+  - Titles and other on-screen text do NOT need to be pulled to the middle: the user checked on their phone that a title near the top reads fine. Put a title at y ≈ 120-200 of 1920 (just under the top edge, not touching it), keep side margins ≥ 60 px, and only nudge text slightly up when it sits too low.
 - **Text encoding:** every HTML/JSON/TS file is UTF-8; any HTML page gets `<meta charset="utf-8">`. Check one still for Turkish characters before the full render.
 - **Content rules:** no religious symbols, no brand logos, no copyrighted music (score is synthesized). Never show or mention the reference channel.
 - **Deliverables:** final mp4 to `/home/user/bilgi-videolari/<name>-v1.mp4` (new version number for every revision, never overwrite), then Turkish YouTube + Instagram title, description (with a like/follow call to action) and hashtags. Check hashtags contain no look-alike Cyrillic letters.
